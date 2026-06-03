@@ -1,0 +1,204 @@
+#include <iostream>
+#include <bitset>
+#include "Lab5.h"
+
+using namespace std;
+
+static void task1()
+{
+    unsigned int value;
+
+    __asm
+    {
+        mov eax, 0ABCDh
+        mov value, eax
+    }
+
+    cout << "Value = " << value << endl;
+    cout << "Hex = " << hex << value << endl;
+    cout << "Dec = " << dec << value << endl;
+}
+
+static void task2() {
+    int a, b, c;
+    int result;
+
+    cout << "a = ";
+    cin >> a;
+
+    cout << "b = ";
+    cin >> b;
+
+    cout << "c = ";
+    cin >> c;
+
+    __asm
+    {
+        mov eax, a
+        mov ebx, b
+        mov ecx, c
+
+        mov edx, eax
+        add edx, ebx
+        add edx, ecx
+
+        mov result, edx
+    }
+
+    cout << "Sum = " << result << endl;
+}
+
+static void task3() {
+    int a, b, c;
+    int result;
+
+    cout << "a = ";
+    cin >> a;
+
+    cout << "b = ";
+    cin >> b;
+
+    cout << "c = ";
+    cin >> c;
+
+    __asm
+    {
+        mov eax, a
+        mov ebx, b
+        mov ecx, c
+
+        mov edx, eax
+        add edx, ebx
+        sub edx, ecx
+
+        mov result, edx
+    }
+
+    cout << "Result = " << result << endl;
+}
+
+static void task4() {
+    int a1, a2, b1, b2;
+    int c1, c2;
+
+    cout << "a1 a2: ";
+    cin >> a1 >> a2;
+
+    cout << "b1 b2: ";
+    cin >> b1 >> b2;
+
+    __asm
+    {
+        mov eax, a1
+        add eax, b1
+        mov c1, eax
+
+        mov eax, a2
+        add eax, b2
+        mov c2, eax
+    }
+
+    cout << "(" << c1 << ", " << c2 << ")" << endl;
+}
+
+static void task5() {
+    int a1, a2, b1, b2;
+    int c1, c2;
+
+    cout << "a1 a2: ";
+    cin >> a1 >> a2;
+
+    cout << "b1 b2: ";
+    cin >> b1 >> b2;
+
+    __asm
+    {
+        mov eax, a1
+        sub eax, b1
+        mov c1, eax
+
+        mov eax, a2
+        sub eax, b2
+        mov c2, eax
+    }
+
+    cout << "(" << c1 << ", " << c2 << ")";
+}
+
+static void mainTask() {
+    unsigned int number = 0;
+    int m;
+
+    cout << "m = ";
+    cin >> m;
+
+    __asm
+    {
+        mov ecx, m
+
+        mov eax, 1
+
+        add ecx, 16
+
+        shl eax, cl
+
+        mov number, eax
+    }
+
+    cout << "Result = " << number << endl;
+    cout << bitset<32>(number) << endl;
+}
+
+void runLab5()
+{
+    int choice;
+
+    do
+    {
+        cout << "\nLAB 5\n";
+        cout << "1. Task 1\n";
+        cout << "2. Task 2\n";
+        cout << "3. Task 3\n";
+        cout << "4. Task 4\n";
+        cout << "5. Task 5\n";
+        cout << "6. Main Task\n";
+        cout << "0. Back\n";
+        cout << "Choice: ";
+
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            task1();
+            break;
+
+        case 2:
+            task2();
+            break;
+
+        case 3:
+            task3();
+            break;
+
+        case 4:
+            task4();
+            break;
+
+        case 5:
+            task5();
+            break;
+
+        case 6:
+            mainTask();
+            break;
+
+        case 0:
+            break;
+
+        default:
+            cout << "Wrong choice\n";
+        }
+
+    } while (choice != 0);
+}
