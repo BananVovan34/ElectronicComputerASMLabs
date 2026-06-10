@@ -149,6 +149,107 @@ static void mainTask() {
     cout << bitset<32>(number) << endl;
 }
 
+static void quadraticEcuation()
+{
+    int a, b, c;
+    int d;
+
+    int sqrtD;
+    int x1, x2;
+
+    cout << "a = ";
+    cin >> a;
+
+    cout << "b = ";
+    cin >> b;
+
+    cout << "c = ";
+    cin >> c;
+
+    __asm
+    {
+        mov eax, b
+        imul eax, b // b^2
+
+        mov ebx, a
+        imul ebx, c // ac
+
+        imul ebx, 4 // 4ac
+
+        sub eax, ebx // b^2 - 4ac
+
+        mov d, eax
+    }
+
+    cout << "D = " << d << endl;
+
+    if (d < 0)
+    {
+        cout << "No real roots" << endl;
+        return;
+    }
+
+    sqrtD = (int)sqrt((double)d);
+
+    if (d == 0)
+    {
+        __asm
+        {
+            mov eax, b
+            neg eax // -b
+
+            cdq
+
+            mov ebx, a
+            add ebx, a  // 2a
+
+            idiv ebx
+
+            mov x1, eax
+        }
+
+        cout << "x = " << x1 << endl;
+    }
+    else
+    {
+        __asm
+        {
+            // x1 = (-b + sqrtD) / (2a)
+
+            mov eax, b
+            neg eax
+            add eax, sqrtD
+
+            cdq
+
+            mov ebx, a
+            add ebx, a
+
+            idiv ebx
+
+            mov x1, eax
+
+            // x2 = (-b - sqrtD) / (2a)
+
+            mov eax, b
+            neg eax
+            sub eax, sqrtD
+
+            cdq
+
+            mov ebx, a
+            add ebx, a
+
+            idiv ebx
+
+            mov x2, eax
+        }
+
+        cout << "x1 = " << x1 << endl;
+        cout << "x2 = " << x2 << endl;
+    }
+}
+
 void runLab5()
 {
     int choice;
@@ -162,6 +263,7 @@ void runLab5()
         cout << "4. Task 4\n";
         cout << "5. Task 5\n";
         cout << "6. Main Task\n";
+        cout << "7. Quadratic Equation\n";
         cout << "0. Back\n";
         cout << "Choice: ";
 
@@ -191,6 +293,10 @@ void runLab5()
 
         case 6:
             mainTask();
+            break;
+
+        case 7:
+            quadraticEcuation();
             break;
 
         case 0:
